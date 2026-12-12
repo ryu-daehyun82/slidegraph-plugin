@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slidegraph.dev/schema/slidegraph.v0.1.json",
+  "title": "SlideGraph",
+  "description": "생성규약형 편집가능 문서 IR (설계서 §4). LLM은 항상 이 스키마만 생성한다. 렌더러(PPTX/PDF/HTML/SVG)가 각 포맷으로 변환한다.",
+  "type": "object",
+  "required": ["schema", "canvas", "slides"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "slidegraph.v0.1" },
+    "canvas": { "$ref": "#/$defs/canvas" },
+    "theme": { "$ref": "#/$defs/theme" },
+    "meta": {
+      "type": "object",
+      "description": "선택 메타데이터(제목, 생성정보 등). 렌더링에 영향 없음.",
+      "additionalProperties": true
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/slide" }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "description": "#RGB / #RRGGBB / #RRGGBBAA 헥사 색상",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "ratio": { "type": "string", "enum": ["16:9", "4:3", "A4", "custom"], "default": "16:9" },
+        "width": { "type": "number", "exclusiveMinimum": 0, "description": "논리 px 기준 캔버스 폭(기본 1280)" },
+        "height": { "type": "number", "exclusiveMinimum": 0, "description": "논리 px 기준 캔버스 높이(기본 720)" },
+        "unit": { "type": "string", "enum": ["px", "pt"], "default": "px" }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "font": { "type": "string", "description": "기본 폰트(예: Pretendard)" },
+        "palette": { "type": "array", "items": { "$ref": "#/$defs/color" } }
+      }
+    },
+    "gradient": {
+      "type": "object",
+      "required": ["kind", "stops"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "type": "string", "enum": ["linear", "radial"] },
+        "angle": { "type": "number", "description": "linear 각도(deg), 기본 0" },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["color", "at"],
+            "additionalProperties": false,
+            "properties": {
+              "color": { "$ref": "#/$defs/color" },
+              "at": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {
+          "properties": {
+            "type": { "const": "solid" },
+            "color": { "$ref": "#/$defs/color" }
+          },
+          "required": ["type", "color"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "gradient" },
+            "gradient": { "$ref": "#/$defs/gradient" }
+          },
+          "required": ["type", "gradient"],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "type": { "const": "image" },
+            "source": { "type": "string", "description": "이미지 경로/URL/식별자" },
+            "fit": { "type": "string", "enum": ["cover", "contain", "stretch"], "default": "cover" }
+          },
+          "required": ["type", "source"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "slide": {
+      "type": "object",
+      "required": ["objects"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "notes": { "type": "string", "description": "발표자 노트(선택)" },
+        "background": { "$ref": "#/$defs/background" },
+        "objects": {
+          "type": "array",
+          "description": "슬라이드 구성 객체. 통이미지 1개 슬라이드는 Validator가 reject(§5.1).",
+          "items": { "$ref": "#/$defs/object" }
+        }
+      }
+    },
+    "commonProps": {
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "z": { "type": "number", "description": "층위(클수록 위)" },
+        "rotation": { "type": "number", "description": "회전(deg)" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "box": {
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number", "exclusiveMinimum": 0 },
+        "h": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "required": ["x", "y", "w", "h"]
+    },
+    "object": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        { "$ref": "#/$defs/objText" },
+        { "$ref": "#/$defs/objShape" },
+        { "$ref": "#/$defs/objImage" },
+        { "$ref": "#/$defs/objIcon" },
+        { "$ref": "#/$defs/objLine" },
+        { "$ref": "#/$defs/objTable" },
+        { "$ref": "#/$defs/objChart" },
+        { "$ref": "#/$defs/objGroup" }
+      ]
+    },
+    "objText": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }, { "$ref": "#/$defs/box" }],
+      "properties": {
+        "type": { "const": "text" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": {}, "y": {}, "w": {}, "h": {},
+        "text": { "type": "string" },
+        "font": { "type": "string" },
+        "size": { "type": "number", "exclusiveMinimum": 0 },
+        "weight": { "type": "string", "enum": ["normal", "medium", "bold"] },
+        "italic": { "type": "boolean" },
+        "underline": { "type": "boolean" },
+        "color": { "$ref": "#/$defs/color" },
+        "align": { "type": "string", "enum": ["left", "center", "right", "justify"] },
+        "valign": { "type": "string", "enum": ["top", "middle", "bottom"] },
+        "lineHeight": { "type": "number", "exclusiveMinimum": 0 },
+        "link": { "type": "string" }
+      },
+      "required": ["type", "text", "x", "y", "w", "h"]
+    },
+    "objShape": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }, { "$ref": "#/$defs/box" }],
+      "properties": {
+        "type": { "const": "shape" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": {}, "y": {}, "w": {}, "h": {},
+        "shape": { "type": "string", "enum": ["rect", "rounded_rect", "ellipse", "triangle", "arrow", "pill"] },
+        "fill": { "$ref": "#/$defs/color" },
+        "gradient": { "$ref": "#/$defs/gradient" },
+        "stroke": { "$ref": "#/$defs/color" },
+        "strokeWidth": { "type": "number", "minimum": 0 },
+        "radius": { "type": "number", "minimum": 0 },
+        "shadow": { "type": "boolean" }
+      },
+      "required": ["type", "shape", "x", "y", "w", "h"]
+    },
+    "objImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }, { "$ref": "#/$defs/box" }],
+      "properties": {
+        "type": { "const": "image" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": {}, "y": {}, "w": {}, "h": {},
+        "source": { "type": "string", "description": "이미지 경로/URL/placeholder 식별자" },
+        "crop": { "type": "string", "enum": ["contain", "cover", "stretch"], "default": "contain" },
+        "radius": { "type": "number", "minimum": 0 },
+        "alt": { "type": "string" }
+      },
+      "required": ["type", "source", "x", "y", "w", "h"]
+    },
+    "objIcon": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }, { "$ref": "#/$defs/box" }],
+      "properties": {
+        "type": { "const": "icon" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": {}, "y": {}, "w": {}, "h": {},
+        "icon": { "type": "string", "description": "아이콘 이름(예: lucide 'chart-line')" },
+        "set": { "type": "string", "default": "lucide" },
+        "color": { "$ref": "#/$defs/color" }
+      },
+      "required": ["type", "icon", "x", "y", "w", "h"]
+    },
+    "objLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }],
+      "properties": {
+        "type": { "const": "line" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x1": { "type": "number" },
+        "y1": { "type": "number" },
+        "x2": { "type": "number" },
+        "y2": { "type": "number" },
+        "stroke": { "$ref": "#/$defs/color" },
+        "strokeWidth": { "type": "number", "minimum": 0 },
+        "dash": { "type": "string", "enum": ["solid", "dashed", "dotted"] }
+      },
+      "required": ["type", "x1", "y1", "x2", "y2"]
+    },
+    "objTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }, { "$ref": "#/$defs/box" }],
+      "properties": {
+        "type": { "const": "table" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": {}, "y": {}, "w": {}, "h": {},
+        "rows": { "type": "integer", "minimum": 1 },
+        "cols": { "type": "integer", "minimum": 1 },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["row", "col", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "row": { "type": "integer", "minimum": 0 },
+              "col": { "type": "integer", "minimum": 0 },
+              "text": { "type": "string" },
+              "rowSpan": { "type": "integer", "minimum": 1, "default": 1 },
+              "colSpan": { "type": "integer", "minimum": 1, "default": 1 },
+              "header": { "type": "boolean" },
+              "align": { "type": "string", "enum": ["left", "center", "right"] }
+            }
+          }
+        },
+        "border": { "type": "boolean" }
+      },
+      "required": ["type", "rows", "cols", "cells", "x", "y", "w", "h"]
+    },
+    "objChart": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }, { "$ref": "#/$defs/box" }],
+      "properties": {
+        "type": { "const": "chart" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": {}, "y": {}, "w": {}, "h": {},
+        "chartType": { "type": "string", "enum": ["bar", "line", "pie", "doughnut", "area", "scatter"] },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "data"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "data": { "type": "array", "items": { "type": "number" } },
+              "color": { "$ref": "#/$defs/color" }
+            }
+          }
+        },
+        "legend": { "type": "boolean" },
+        "title": { "type": "string" }
+      },
+      "required": ["type", "chartType", "series", "x", "y", "w", "h"]
+    },
+    "objGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [{ "$ref": "#/$defs/commonProps" }],
+      "properties": {
+        "type": { "const": "group" },
+        "id": {}, "name": {}, "z": {}, "rotation": {}, "opacity": {},
+        "x": { "type": "number", "description": "그룹 기준 오프셋(자식은 상대좌표)" },
+        "y": { "type": "number" },
+        "children": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/object" }
+        }
+      },
+      "required": ["type", "children"]
+    }
+  }
+}

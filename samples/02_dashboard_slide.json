@@ -1,0 +1,37 @@
+{
+  "schema": "slidegraph.v0.1",
+  "canvas": { "ratio": "16:9", "width": 1280, "height": 720, "unit": "px" },
+  "theme": { "font": "Pretendard", "palette": ["#111111", "#2563EB", "#F7F8FA"] },
+  "meta": { "title": "대시보드 소개 슬라이드(설계서 §4.3 예시 확장)" },
+  "slides": [
+    {
+      "id": "s1",
+      "background": { "type": "solid", "color": "#F7F8FA" },
+      "objects": [
+        { "type": "text", "id": "t1", "text": "학생 대시보드",
+          "x": 80, "y": 60, "w": 900, "h": 70,
+          "font": "Pretendard", "size": 34, "weight": "bold", "color": "#111111",
+          "align": "left", "z": 10 },
+        { "type": "shape", "id": "card1", "shape": "rounded_rect",
+          "x": 80, "y": 160, "w": 420, "h": 180,
+          "fill": "#FFFFFF", "radius": 18, "shadow": true, "z": 5 },
+        { "type": "icon", "id": "ic1", "icon": "activity", "set": "lucide",
+          "x": 104, "y": 184, "w": 36, "h": 36, "color": "#2563EB", "z": 6 },
+        { "type": "text", "id": "card1t", "text": "이해도 추이\n최근 4주 +12%p",
+          "x": 104, "y": 236, "w": 372, "h": 84,
+          "font": "Pretendard", "size": 20, "weight": "medium", "color": "#111111",
+          "align": "left", "lineHeight": 1.4, "z": 6 },
+        { "type": "shape", "id": "card2", "shape": "rounded_rect",
+          "x": 80, "y": 360, "w": 420, "h": 180,
+          "fill": "#FFFFFF", "radius": 18, "shadow": true, "z": 5 },
+        { "type": "text", "id": "card2t", "text": "위험 신호\n관찰 필요 2명",
+          "x": 104, "y": 400, "w": 372, "h": 84,
+          "font": "Pretendard", "size": 20, "weight": "medium", "color": "#B91C1C",
+          "align": "left", "lineHeight": 1.4, "z": 6 },
+        { "type": "image", "id": "i1", "source": "student_dashboard.png",
+          "x": 540, "y": 150, "w": 660, "h": 400, "crop": "contain", "radius": 12,
+          "alt": "학생 대시보드 스크린샷", "z": 5 }
+      ]
+    }
+  ]
+}

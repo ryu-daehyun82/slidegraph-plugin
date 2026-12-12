@@ -1,0 +1,17 @@
+{
+  "schema": "slidegraph.v0.1",
+  "canvas": { "ratio": "16:9", "width": 1280, "height": 720, "unit": "px" },
+  "meta": {
+    "title": "통이미지(flatten) 위반 예시 — reject 대상",
+    "note": "JSON Schema는 통과하지만 Validator(Phase 1, §5.1 규칙①)가 reject 해야 하는 통이미지 슬라이드. 슬라이드 전체가 image 객체 1개 = flatten."
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "objects": [
+        { "type": "image", "id": "whole", "source": "generated_slide_full.png",
+          "x": 0, "y": 0, "w": 1280, "h": 720, "crop": "cover", "z": 1 }
+      ]
+    }
+  ]
+}

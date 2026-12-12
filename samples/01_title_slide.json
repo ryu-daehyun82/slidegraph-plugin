@@ -1,0 +1,27 @@
+{
+  "schema": "slidegraph.v0.1",
+  "canvas": { "ratio": "16:9", "width": 1280, "height": 720, "unit": "px" },
+  "theme": { "font": "Pretendard", "palette": ["#111111", "#2563EB", "#F7F8FA"] },
+  "meta": { "title": "제목 슬라이드 예시" },
+  "slides": [
+    {
+      "id": "s1",
+      "background": { "type": "gradient", "gradient": {
+        "kind": "linear", "angle": 135,
+        "stops": [{ "color": "#2563EB", "at": 0 }, { "color": "#1E3A8A", "at": 1 }]
+      }},
+      "objects": [
+        { "type": "text", "id": "title", "text": "AI 기반 학습 분석 시스템",
+          "x": 96, "y": 260, "w": 1088, "h": 96,
+          "font": "Pretendard", "size": 52, "weight": "bold", "color": "#FFFFFF",
+          "align": "left", "z": 10 },
+        { "type": "text", "id": "subtitle", "text": "학생별 이해도·정서·위험 신호를 실시간으로 통합 분석",
+          "x": 96, "y": 372, "w": 1000, "h": 48,
+          "font": "Pretendard", "size": 24, "weight": "normal", "color": "#DBEAFE",
+          "align": "left", "z": 10 },
+        { "type": "line", "id": "rule", "x1": 100, "y1": 244, "x2": 260, "y2": 244,
+          "stroke": "#93C5FD", "strokeWidth": 4, "dash": "solid", "z": 9 }
+      ]
+    }
+  ]
+}

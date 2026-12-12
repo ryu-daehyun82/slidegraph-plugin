@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slidegraph-plugin"
+version = "0.1.0"
+description = "생성형 AI가 슬라이드/문서를 통이미지가 아닌 편집가능 객체로 생성하도록 강제하는 플러그인 (Claude MCP + GPT Actions)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{name = "dany"}]
+keywords = ["slides", "pptx", "pdf", "llm", "mcp", "gpt-actions", "editable", "no-flatten"]
+
+dependencies = [
+    "jsonschema>=4.20",
+    "python-pptx>=1.0",
+    "pymupdf>=1.24",
+]
+
+[project.optional-dependencies]
+# Claude 플러그인(MCP)
+mcp = ["mcp>=2.3.0"]
+# GPT 플러그인(Actions/OpenAPI)
+http = ["fastapi", "uvicorn[standard]", "python-multipart"]
+# 전체
+all = ["mcp>=2.3.0", "fastapi", "uvicorn[standard]", "python-multipart"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+slidegraph-mcp = "mcp_server:_run"       # Claude MCP stdio 서버
+slidegraph-http = "http_server:_run"     # GPT Actions HTTP 서버(uvicorn)
+
+[tool.setuptools]
+packages = ["slidegraph", "slidegraph.render", "slidegraph.guard"]
+py-modules = ["mcp_server", "http_server"]
+
+[tool.setuptools.package-data]
+slidegraph = ["../schema/*.json", "../samples/*.json"]

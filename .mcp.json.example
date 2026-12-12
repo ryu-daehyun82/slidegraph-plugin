@@ -1,0 +1,9 @@
+{
+  "_comment": "이 파일을 프로젝트 루트에 .mcp.json 으로 복사하고 <저장소 경로>를 절대경로로 바꾸세요. (install.sh 실행 후)",
+  "mcpServers": {
+    "slidegraph": {
+      "command": "<저장소 경로>/venv/bin/python",
+      "args": ["<저장소 경로>/mcp_server.py"]
+    }
+  }
+}

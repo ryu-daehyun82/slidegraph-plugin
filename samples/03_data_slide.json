@@ -1,0 +1,46 @@
+{
+  "schema": "slidegraph.v0.1",
+  "canvas": { "ratio": "16:9", "width": 1280, "height": 720, "unit": "px" },
+  "theme": { "font": "Pretendard", "palette": ["#111111", "#2563EB", "#10B981"] },
+  "meta": { "title": "데이터 슬라이드(차트+표 예시)" },
+  "slides": [
+    {
+      "id": "s1",
+      "background": { "type": "solid", "color": "#FFFFFF" },
+      "objects": [
+        { "type": "text", "id": "t1", "text": "과목별 성취도 분석",
+          "x": 80, "y": 56, "w": 1120, "h": 60,
+          "font": "Pretendard", "size": 32, "weight": "bold", "color": "#111111",
+          "align": "left", "z": 10 },
+        { "type": "chart", "id": "c1", "chartType": "bar",
+          "x": 80, "y": 150, "w": 560, "h": 420,
+          "categories": ["국어", "영어", "수학", "과학", "사회"],
+          "series": [
+            { "name": "1학기", "data": [72, 68, 61, 74, 70], "color": "#2563EB" },
+            { "name": "2학기", "data": [78, 75, 70, 80, 76], "color": "#10B981" }
+          ],
+          "legend": true, "title": "학기별 평균 성취도", "z": 5 },
+        { "type": "table", "id": "tb1",
+          "x": 680, "y": 150, "w": 520, "h": 300, "rows": 4, "cols": 3, "border": true,
+          "cells": [
+            { "row": 0, "col": 0, "text": "과목", "header": true, "align": "left" },
+            { "row": 0, "col": 1, "text": "향상폭", "header": true, "align": "center" },
+            { "row": 0, "col": 2, "text": "상태", "header": true, "align": "center" },
+            { "row": 1, "col": 0, "text": "수학", "align": "left" },
+            { "row": 1, "col": 1, "text": "+9%p", "align": "center" },
+            { "row": 1, "col": 2, "text": "주목", "align": "center" },
+            { "row": 2, "col": 0, "text": "과학", "align": "left" },
+            { "row": 2, "col": 1, "text": "+6%p", "align": "center" },
+            { "row": 2, "col": 2, "text": "양호", "align": "center" },
+            { "row": 3, "col": 0, "text": "영어", "align": "left" },
+            { "row": 3, "col": 1, "text": "+7%p", "align": "center" },
+            { "row": 3, "col": 2, "text": "양호", "align": "center" }
+          ], "z": 5 },
+        { "type": "text", "id": "note", "text": "* 전 과목 평균 향상. 수학은 하위권 집중 지도 권장.",
+          "x": 680, "y": 470, "w": 520, "h": 40,
+          "font": "Pretendard", "size": 16, "weight": "normal", "color": "#6B7280",
+          "align": "left", "z": 5 }
+      ]
+    }
+  ]
+}
