@@ -1,6 +1,10 @@
 # SlideGraph Plugin
 
-[한국어](README.md)
+[![CI](https://github.com/ryu-daehyun82/slidegraph-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/slidegraph-plugin/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[한국어](README.md) | **English**
 
 A Python library and plugin that guides generative AI to produce editable SlideGraph
 JSON objects instead of flattened slide images. It includes a generation contract,
@@ -137,6 +141,14 @@ placeholders. Real PDF text does not provide PowerPoint's editing experience. Mi
 fonts can lose Korean text. MCP file paths and assets use host permissions; the HTTP adapter
 does not include user authentication or artifact retention management. Host plugin setup
 and external Actions integration were not validated by these local tests.
+
+## Related Projects
+
+| Repository | Role |
+|---|---|
+| [`upe-web-source-collector`](https://github.com/ryu-daehyun82/upe-web-source-collector) | Policy-gated web pattern governance pipeline extracting structural layout/chart patterns while blocking raw PII/copyright reuse |
+| [`storyseed`](https://github.com/ryu-daehyun82/storyseed) | Full-stack AI storybook creation platform with outline, illustration, TTS and PDF export |
+| [`aica-orchestrator`](https://github.com/ryu-daehyun82/aica-orchestrator) | AI execution governance kernel with signed permits, bounded budgets and guarded runners |
 
 ## License
 
