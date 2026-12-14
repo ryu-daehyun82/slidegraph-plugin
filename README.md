@@ -1,6 +1,10 @@
 # SlideGraph Plugin
 
-[English](README.en.md)
+[![CI](https://github.com/ryu-daehyun82/slidegraph-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/ryu-daehyun82/slidegraph-plugin/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+**한국어** | [English](README.en.md)
 
 생성형 AI의 슬라이드·문서를 통이미지 대신 **편집 가능한 객체 단위의 SlideGraph JSON**으로
 만들도록 안내하고 검증하는 Python 라이브러리와 플러그인이다. 생성 계약, JSON 스키마,
@@ -131,6 +135,14 @@ CI는 Python 3.10~3.14를 대상으로 설정했으며 다른 버전과 GitHub A
 CJK 폰트 미설치 시 한글 출력이 누락될 수 있다. MCP의 파일 경로와 이미지 자산은 호스트 권한을 사용하며
 HTTP 어댑터에는 사용자 인증·파일 정리 정책이 포함되어 있지 않다. 호스트 플러그인 설치와 외부 Actions 연결은
 이번 로컬 시험으로 검증하지 않았다. 배포 전 호스트 설정을 별도로 확인해야 한다.
+
+## 관련 프로젝트
+
+| 저장소 | 설명 |
+|---|---|
+| [`upe-web-source-collector`](https://github.com/ryu-daehyun82/upe-web-source-collector) | 저작권/PII 재사용 위험을 차단하고 DocLayNet/PubLayNet 구조 패턴만 추출·보정하는 거버넌스 파이프라인 |
+| [`storyseed`](https://github.com/ryu-daehyun82/storyseed) | 스토리·삽화·TTS·PDF 내보내기를 지원하는 AI 그림책 제작 풀스택 플랫폼 |
+| [`aica-orchestrator`](https://github.com/ryu-daehyun82/aica-orchestrator) | 서명 허가·예산 예약·멱등 추론 기반 AI 실행 통제 및 하이브리드 라우팅 커널 |
 
 ## 라이선스
 
